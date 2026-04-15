@@ -1,0 +1,10 @@
+PRE-LAB ANALYSIS
+
+1. Which sections are crowded?
+The header and main content sections appear crowded because the elements such as text, navigation links, and images are too close to each other. There is little spacing between sections, making the layout look compressed.
+
+2. Which elements lack spacing?
+The navigation menu lacks spacing between links, making it look tight and harder to read. The text inside sections also lacks proper padding, causing it to stick too close to the edges.
+
+3. What layout problems do you see?
+The overall layout lacks consistency in spacing. There is minimal margin between sections, making it difficult to distinguish different parts of the page. The typography also feels cramped, reducing readability.
