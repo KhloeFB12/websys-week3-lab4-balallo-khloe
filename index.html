@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khloe Balallo | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* KEEPING YOUR ORIGINAL FONTS */
+        * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+        
+        body {
+            background: linear-gradient(-45deg, #0b0d17, #1b2735, #090a0f, #1e3a5f);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            padding: 40px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientMove {0%{background-position:0%;}50%{background-position:100%;}100%{background-position:0%;}}
+
+        /* --- CELESTIAL GALAXY BACKGROUND --- */
+        .galaxy-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Background Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
+
+        /* Shooting Stars / Comets */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px white;
+            pointer-events: none;
+            opacity: 0;
+            animation: shoot var(--speed) linear forwards;
+        }
+        @keyframes shoot {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translate(var(--travel-x), var(--travel-y)) scale(0); opacity: 0; }
+        }
+
+        /* Floating Animation */
+        @keyframes floatSpace { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-10px, 15px) rotate(5deg); } }
+
+        /* THE MOON */
+        .moon {
+            position: absolute; width: 80px; height: 80px; top: 10%; left: 8%;
+            background: radial-gradient(circle at 30% 30%, #f4f4f4, #AAB4C1);
+            border-radius: 50%; box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            opacity: 0.6; animation: floatSpace 15s infinite ease-in-out alternate;
+        }
+
+        /* EARTH */
+        .earth {
+            position: absolute; width: 250px; height: 250px; top: 10%; left: 70%;
+            background: radial-gradient(circle at 30% 30%, #3B4F7A, #1e3a5f 70%, #8EA7B8 90%);
+            border-radius: 50%; box-shadow: inset -20px -20px 40px rgba(0,0,0,0.7), 0 0 40px rgba(142, 167, 184, 0.4);
+            opacity: 0.8; animation: floatSpace 20s infinite ease-in-out;
+        }
+
+        /* SATURN */
+        .saturn-container {
+            position: absolute; width: 180px; height: 180px; top: 70%; left: 10%;
+            opacity: 0.6; animation: floatSpace 25s infinite ease-in-out alternate-reverse;
+        }
+        .saturn {
+            width: 100px; height: 100px; margin: 40px;
+            background: radial-gradient(circle at 30% 30%, #AAB4C1, #9FB2C1);
+            border-radius: 50%; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.6);
+        }
+        .saturn-rings {
+            position: absolute; top: 50%; left: 50%;
+            width: 220px; height: 70px;
+            border: 8px solid rgba(170, 180, 193, 0.4);
+            border-radius: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+        }
+
+        /* SPRITES */
+        .snoopy-surf { 
+            position: fixed; width: 120px; z-index: 100; 
+            animation: flyAcross 12s linear infinite; cursor: pointer;
+            transition: transform 0.2s; pointer-events: auto;
+        }
+        .k-bubble { 
+            position: fixed; width: 60px; z-index: 101; 
+            animation: bubbleFloat 8s ease-in-out infinite; cursor: pointer;
+            transition: transform 0.2s; pointer-events: auto;
+        }
+        .spin-active { animation: spinClick 0.6s ease !important; }
+        .bounce-active { animation: bounceClick 0.6s ease !important; }
+
+        @keyframes flyAcross {
+            0% { left: -150px; top: 30%; transform: scaleX(1); }
+            50% { left: 110%; top: 60%; transform: scaleX(-1); }
+            100% { left: -150px; top: 30%; transform: scaleX(1); }
+        }
+        @keyframes bubbleFloat {
+            0%, 100% { top: 15%; left: 15%; transform: rotate(-5deg); }
+            50% { top: 25%; left: 85%; transform: rotate(10deg); }
+        }
+
+        /* CONTENT STYLING */
+        nav {
+            max-width: 1200px; margin: 0 auto 30px;
+            background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 30px; border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px);
+            position: relative; z-index: 10;
+        }
+        nav .logo { font-weight: 700; color: #fff; }
+        nav a { color:#fff; text-decoration:none; font-weight: 700; text-transform: uppercase; font-size: 0.85rem;}
+
+        .hero {
+            max-width: 1200px; margin: 0 auto 40px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            align-items: center; gap: 40px; position: relative; z-index: 10;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem; color:#fff; line-height: 1; margin-bottom: 15px;
+            border-right: .15em solid #fff; width: fit-content; white-space: nowrap; overflow: hidden;
+            animation: typing 3.5s steps(30, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #fff; } }
+
+        /* PROFILE CARD PHOTO */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px; padding: 25px; backdrop-filter: blur(10px); text-align: center;
+        }
+        .profile-card img { 
+            width: 220px; height: 220px; border-radius: 50%; border: 4px solid #fff; 
+            margin-bottom: 15px; object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(59, 79, 122, 0.5);
+            transition: 0.3s;
+        }
+        .profile-card img:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 255, 255, 0.5); }
+
+        .quick-links {
+            max-width: 1200px; margin: 0 auto 40px; display: grid; 
+            grid-template-columns: repeat(4, 1fr); gap: 15px; position: relative; z-index: 10;
+        }
+        .link-box {
+            background: rgba(142, 167, 184, 0.4); border: 2px solid #fff;
+            padding: 15px; font-weight: 700; text-align: center;
+            border-radius: 8px; color: white; text-decoration: none; transition: 0.2s;
+        }
+
+        .window {
+            background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px; backdrop-filter: blur(10px); overflow: hidden;
+        }
+        .window-header {
+            background: rgba(59, 79, 122, 0.6); padding: 10px; border-bottom: 2px solid rgba(255,255,255,0.2);
+            display: flex; gap: 8px; align-items: center;
+        }
+        .window-header .dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+        .window-title { color: white; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-left: auto;}
+
+        .window-content { padding: 25px; }
+        li { padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.2); font-weight: 500; }
+
+        footer { text-align: center; padding: 40px; color: white; font-weight: 700; position: relative; z-index: 10;}
+    </style>
+</head>
+<body>
+
+<div class="galaxy-bg" id="star-field">
+    <div class="moon"></div>
+    <div class="earth"></div>
+    <div class="saturn-container">
+        <div class="saturn"></div>
+        <div class="saturn-rings"></div>
+    </div>
+</div>
+
+<img src="airone (1).png" class="snoopy-surf" onclick="animateSprite(this, 'spin-active')">
+<img src="K.png" class="k-bubble" onclick="animateSprite(this, 'bounce-active')">
+
+<nav>
+    <div class="logo">KHLOE</div>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Hello! I'm Khloe.</h1>
+        <p style="font-size: 1.2rem; font-weight: 500;">BSIT - Mobile & Web Applications Student</p>
+        <p style="margin-top: 10px;">Exploring the digital universe, one pixel at a time.</p>
+    </div>
+    <div class="profile-card">
+        <img src="your-image.jpg" alt="Khloe">
+        <p style="font-weight: 500;">"Mission: Creativity"</p>
+    </div>
+</div>
+
+<div class="quick-links">
+    <a href="about.html" class="link-box">ABOUT ↗</a>
+    <a href="#hobbies" class="link-box">HOBBIES ↗</a>
+    <a href="#favorites" class="link-box">RESOURCES ↗</a>
+    <a href="#contact" class="link-box">CONNECT ↗</a>
+</div>
+
+<div class="grid-container" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; position: relative; z-index: 10;">
+    <div class="window" id="hobbies">
+        <div class="window-header">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="window-title">hobbies</div>
+        </div>
+        <div class="window-content">
+            <h2>Hobbies</h2>
+            <ul>
+                <li>Reading books</li>
+                <li>Playing guitar</li>
+                <li>Watching series</li>
+                <li>Video editing</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="window" id="favorites">
+        <div class="window-header">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="window-title">resources</div>
+        </div>
+        <div class="window-content">
+            <h2>Learning</h2>
+            <ul>
+                <li><a href="https://developer.mozilla.org" target="_blank" style="color: white;">MDN Web Docs</a></li>
+                <li><a href="https://www.postgresql.org" target="_blank" style="color: white;">PostgreSQL</a></li>
+                <li><a href="https://github.com" target="_blank" style="color: white;">GitHub</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Khloe Balallo | National University</p>
+</footer>
+
+<script>
+    const field = document.getElementById('star-field');
+
+    // 1. Static Stars
+    for (let i = 0; i < 80; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+        field.appendChild(star);
+    }
+
+    // 2. Shooting Star Function
+    function createShootingStar() {
+        const sStar = document.createElement('div');
+        sStar.className = 'shooting-star';
+        const startTop = Math.random() * 50 + '%'; 
+        const startLeft = Math.random() * 80 + '%';
+        const travelX = (Math.random() * 400 + 200) + 'px';
+        const travelY = (Math.random() * 200 + 100) + 'px';
+        const speed = (Math.random() * 1 + 0.5) + 's';
+
+        sStar.style.top = startTop;
+        sStar.style.left = startLeft;
+        sStar.style.setProperty('--travel-x', travelX);
+        sStar.style.setProperty('--travel-y', travelY);
+        sStar.style.setProperty('--speed', speed);
+
+        field.appendChild(sStar);
+        setTimeout(() => { sStar.remove(); }, 2000);
+    }
+    setInterval(createShootingStar, 3500);
+
+    function animateSprite(element, className) {
+        element.classList.add(className);
+        setTimeout(() => { element.classList.remove(className); }, 600);
+    }
+</script>
+
+</body>
+</html>
